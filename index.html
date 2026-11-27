@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fact Spy สืบข่าวสุขภาพปลอม</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;800&family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--lamp:#ffb703;--stamp:#e63946;--mint:#7ae7c7;--paper:#f5f7ff;--ink:#1b1b3a;--mut:#666a8f;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'Sarabun','Noto Sans Thai',sans-serif;color:#eef0ff;background:linear-gradient(160deg,#18c9a5,#2a9df4 55%,#5b5bd6) fixed,#2a9df4;user-select:none;touch-action:manipulation}
+button{font:inherit;border:0;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+h1,h2,.hd{font-family:'Mitr','Sarabun',sans-serif;font-weight:500;margin:0}
+#app{max-width:520px;margin:0 auto;padding:10px 12px 28px;display:flex;flex-direction:column;gap:10px}
+#snd{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:10px;z-index:5;width:38px;height:38px;border-radius:50%;background:#ffffff1f;font-size:18px}
+.hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:700;font-size:15px;padding-right:44px}
+.hud .p{background:#ffffff1c;border-radius:99px;padding:3px 11px}
+.hud .cb{background:var(--lamp);color:#3a2600}
+.tbar{height:7px;background:#ffffff22;border-radius:9px;overflow:hidden;flex-basis:100%}
+.tbar i{display:block;height:100%;width:100%;background:var(--mint);transition:width 1s linear,background .3s}
+#stage{position:relative;height:178px;border-radius:20px;overflow:hidden;background:linear-gradient(#1a1850,#3d2f80 62%,#c75b86);border:2px solid #ffffff26;touch-action:none}
+#stage .moon{position:absolute;right:26px;top:34px;width:34px;height:34px;border-radius:50%;background:#fff3c4;box-shadow:0 0 24px #fff3c4aa}
+.bd{position:absolute;bottom:26px;background:#14123a;background-image:radial-gradient(#ffd166 1.4px,transparent 2px);background-size:10px 14px;opacity:.95}
+#ground{position:absolute;left:0;right:0;bottom:0;height:26px;background:#0b0a24;border-top:3px solid var(--lamp)}
+#say{position:absolute;left:8px;right:8px;top:8px;z-index:3;background:var(--paper);color:var(--ink);border-radius:14px 14px 14px 3px;padding:7px 11px;font-size:14px;line-height:1.35;font-weight:600;min-height:34px}
+#cat{position:absolute;left:0;bottom:20px;width:84px;height:92px;cursor:pointer;will-change:transform}
+#cat svg{width:100%;height:100%;overflow:visible}
+.it{position:absolute;font-size:24px;animation:bob 1.6s ease-in-out infinite;filter:drop-shadow(0 0 6px #ffd166)}
+.pad{display:flex;gap:8px}
+.pad button{flex:1;padding:9px;border-radius:14px;background:#ffffff1c;font-weight:700;font-size:15px}
+.pad button:active{background:#ffffff40}
+.card{position:relative;margin-top:14px;background:var(--paper);color:var(--ink);border-radius:6px 18px 18px 18px;padding:18px 16px 16px;box-shadow:0 7px 0 #00000055;animation:rise .3s}
+.tab{position:absolute;top:-15px;left:0;background:var(--lamp);color:#3a2600;font-family:'Mitr',sans-serif;font-size:14px;padding:2px 14px;border-radius:9px 9px 0 0}
+.card h1{font-size:30px;line-height:1.15}.card h2{font-size:20px}
+.mut{color:var(--mut);font-size:14px;margin:6px 0 10px}
+.how{display:grid;gap:7px;margin:12px 0}
+.how div{display:flex;gap:10px;align-items:center;background:#e6e9ff;border-radius:12px;padding:8px 11px;font-size:14px;font-weight:600}
+.how i{font-style:normal;font-size:22px}
+.seg{display:flex;gap:6px;margin:6px 0 4px}
+.seg button{flex:1;padding:8px 4px;border-radius:12px;background:#e6e9ff;color:var(--ink);font-weight:700;font-size:14px;border:2px solid transparent}
+.seg button small{display:block;font-weight:600;font-size:11px;color:var(--mut)}
+.seg button.on{border-color:var(--ink);background:#fff;box-shadow:0 3px 0 var(--ink)}
+.cta{width:100%;margin-top:12px;padding:13px;border-radius:14px;font-family:'Mitr',sans-serif;font-size:19px;background:var(--stamp);color:#fff;box-shadow:0 5px 0 #8f1f2b}
+.cta:active{transform:translateY(3px);box-shadow:0 2px 0 #8f1f2b}
+.cta.alt{background:#2e2b78;box-shadow:0 5px 0 #15133f}
+.news{background:#fff;border:2px solid #d5d9f5;border-radius:12px;padding:12px 10px;margin:10px 0;line-height:2.1;font-size:16px}
+.chip{display:inline-block;margin:2px 2px;padding:3px 9px;border-radius:8px;background:transparent;color:var(--ink);font-size:16px;border:2px dashed #b9bde4}
+.chip:active{transform:scale(.96)}
+.chip.hit{background:#ffe0e3;border:2px solid var(--stamp);color:#8f1f2b;font-weight:700}
+.chip.hit.g{background:#d4f7ea;border-color:#13a97b;color:#07583f}
+.chip.hit::after{content:" 🚩"}.chip.hit.g::after{content:" ✅"}
+.chip.no{animation:shake .4s;background:#eee;color:#888;text-decoration:line-through}
+.chip.pulse{animation:pulse .7s 4}
+.opts{display:grid;gap:8px}
+.opt{padding:12px;border-radius:12px;background:#fff;border:2px solid #d5d9f5;box-shadow:0 3px 0 #d5d9f5;color:var(--ink);font-weight:600;font-size:16px;text-align:left}
+.opt.hit{background:#d4f7ea;border-color:#13a97b;box-shadow:0 3px 0 #13a97b}
+.opt.no{background:#ffe0e3;border-color:var(--stamp);box-shadow:none;animation:shake .4s;opacity:.7}
+.vd{display:grid;gap:8px}
+.vd button{padding:12px;border-radius:12px;font-family:'Mitr',sans-serif;font-size:18px;text-align:left;color:#1b1b3a;box-shadow:0 4px 0 #0003}
+.vd small{display:block;font-family:'Sarabun',sans-serif;font-size:12px;font-weight:600;opacity:.75}
+.hint{margin-top:10px;padding:8px 12px;border-radius:10px;background:#fff1c2;color:#3a2600;font-weight:700;font-size:14px}
+.hint:disabled{opacity:.4}
+.res{font-family:'Mitr',sans-serif;font-size:20px;margin:6px 0}.res.ok{color:#0d8a63}.res.no{color:#c4263a}
+.tip{background:#e6e9ff;border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.5}
+.stars{font-size:30px;letter-spacing:3px}
+.row{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed #c8cceb;font-size:14px}.row span{flex:1}
+.bdg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.bdg b{background:#e6e9ff;border-radius:99px;padding:4px 11px;font-size:13px}.bdg b.off{opacity:.4}
+.rank{font-family:'Mitr',sans-serif;font-size:28px;color:var(--stamp)}
+.qn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.qn button{padding:14px;border-radius:12px;font-family:'Mitr',sans-serif;font-size:19px;color:#1b1b3a}
+.cf{position:fixed;z-index:9;font-size:22px;pointer-events:none;animation:cf 1s ease-out forwards}
+#stage.hero{height:230px;border:5px solid #fff;border-radius:28px;box-shadow:0 8px 0 #6b4fd8;background:linear-gradient(#a9d3ff,#e4f1ff)}
+#stage.hero .bd,#stage.hero .moon{display:none}
+#stage.hero #ground{background:#c9dcf7;border-top-color:#fff}
+.hero-t{text-align:center;padding:4px 6px}
+.ttl{font-family:'Kanit','Mitr',sans-serif;font-weight:800;font-size:38px;line-height:1.2;color:#ffd23f;text-shadow:0 4px 0 #ff5fa2;margin:14px 0 8px}
+.sub{font-size:14px;line-height:1.6;color:#f1ebff;font-weight:600}
+.btns{display:flex;gap:12px;justify-content:center;margin:18px 0 12px}
+.btns button{font-family:'Kanit',sans-serif;font-weight:600;font-size:18px;padding:12px 24px;border-radius:99px}
+.b1{background:#ffd23f;color:#2a1f5c;box-shadow:0 5px 0 #d9a800}
+.b2{background:#fff;color:#2a1f5c;box-shadow:0 5px 0 #b9b2e8}
+.btns button:active{transform:translateY(3px)}
+.seg2{display:flex;gap:8px;justify-content:center}
+.seg2 button{padding:6px 14px;border-radius:99px;background:#ffffff30;color:#fff;font-weight:700;font-size:13px;border:2px solid transparent}
+.seg2 button.on{background:#fff;color:#2a1f5c}
+#app{position:relative;z-index:1}
+#fl{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#fl span{position:absolute;bottom:-50px;opacity:.3;animation:fup linear infinite}
+.ico{display:flex;justify-content:center;gap:12px;font-size:30px;margin-top:12px}
+.ico span{animation:bob 1.6s ease-in-out infinite;display:inline-block}
+.ico span:nth-child(2){animation-delay:.2s}.ico span:nth-child(3){animation-delay:.4s}.ico span:nth-child(4){animation-delay:.6s}
+.ttl{cursor:pointer;animation:bob 3s ease-in-out infinite}
+.b1{animation:glow 1.8s ease-in-out infinite}
+@keyframes fup{to{transform:translateY(-115vh) rotate(360deg)}}
+@keyframes glow{50%{box-shadow:0 5px 0 #d9a800,0 0 24px #ffd23f}}
+/* cat */
+.legL,.legR{transform-box:fill-box;transform-origin:50% 0}
+.walk .legL{animation:lg .26s infinite alternate}.walk .legR{animation:lg .26s infinite alternate-reverse}
+.walk .body{animation:step .26s infinite alternate}
+.tail{transform-box:fill-box;transform-origin:0 100%;animation:wag 1.2s ease-in-out infinite}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+.hp,.sd{display:none}
+#cat.happy .eyes,#cat.happy .mn{display:none}#cat.happy .hp{display:inline}
+#cat.sad .sd{display:inline}#cat.sad .mn{display:none}
+@keyframes lg{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
+@keyframes step{to{transform:translateY(-3px)}}
+@keyframes wag{50%{transform:rotate(18deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes rise{from{transform:translateY(12px);opacity:0}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes pulse{50%{background:#ffe27a;transform:scale(1.08)}}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(360deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<button id="snd" aria-label="เปิดปิดเสียง">🔊</button>
+<div id="app">
+  <div class="hud" id="hud" hidden></div>
+  <div id="stage" aria-label="ฉากสำนักงานนักสืบ">
+    <div class="moon"></div>
+    <div id="say"></div>
+    <div id="ground"></div>
+    <div id="cat">
+      <svg viewBox="0 0 100 110" aria-label="สารวัตรเหมียว">
+        <ellipse cx="50" cy="106" rx="28" ry="4" fill="#0007"/>
+        <path class="tail" d="M70 86q24-2 20-32" stroke="#f0a35e" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <g class="legL"><rect x="34" y="86" width="12" height="19" rx="6" fill="#7d5a3a"/></g>
+        <g class="legR"><rect x="54" y="86" width="12" height="19" rx="6" fill="#7d5a3a"/></g>
+        <g class="body">
+          <path d="M28 60h44l6 34H22z" fill="#c9a06b"/><path d="M44 60l6 14 6-14z" fill="#fff"/><path d="M48 66h4l2 18h-8z" fill="#e63946"/>
+          <path d="M28 34l-5-26 22 12zM72 34l5-26-22 12z" fill="#f0a35e"/>
+          <circle cx="50" cy="44" r="27" fill="#f6b46c"/>
+          <path d="M18 34q32-16 64 0l-3 7q-29-9-58 0z" fill="#4b3320"/><path d="M33 34q0-22 17-22t17 22z" fill="#7d5a3a"/><rect x="33" y="28" width="34" height="5" fill="#ffb703"/>
+          <g class="eyes"><g class="eye"><ellipse cx="39" cy="48" rx="5" ry="6.5" fill="#1b1b3a"/><ellipse cx="61" cy="48" rx="5" ry="6.5" fill="#1b1b3a"/><circle cx="41" cy="45.5" r="2" fill="#fff"/><circle cx="63" cy="45.5" r="2" fill="#fff"/></g></g>
+          <path class="hp" d="M34 49q5-8 10 0M56 49q5-8 10 0" stroke="#1b1b3a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <ellipse class="sd" cx="35" cy="58" rx="2.2" ry="4" fill="#7fd6ff"/>
+          <ellipse cx="31" cy="57" rx="5" ry="3" fill="#ff8fa8" opacity=".7"/><ellipse cx="69" cy="57" rx="5" ry="3" fill="#ff8fa8" opacity=".7"/>
+          <path d="M47 55h6l-3 3z" fill="#e0607e"/>
+          <path class="mn" d="M44 61q3 3.5 6 0q3 3.5 6 0" stroke="#1b1b3a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <path class="hp" d="M43 60q7 11 14 0z" fill="#e0607e"/>
+          <path class="sd" d="M44 66q6-6 12 0" stroke="#1b1b3a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <g><line x1="76" y1="78" x2="88" y2="94" stroke="#ffb703" stroke-width="4.5" stroke-linecap="round"/><circle cx="76" cy="68" r="12" fill="#7ae7c755" stroke="#ffb703" stroke-width="4"/></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="pad"><button data-k="l" aria-label="เดินซ้าย">◀</button><button data-k="j">⤒ กระโดด</button><button data-k="r" aria-label="เดินขวา">▶</button></div>
+  <div id="main"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),M=$('#main'),H=$('#hud'),SAY=$('#say'),ST=$('#stage'),CAT=$('#cat');
+const rnd=a=>a[Math.floor(Math.random()*a.length)],shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+/* ---------- เสียง ---------- */
+let mute=false,AC;
+const tn=(f,d=.12,t='square',v=.06,dl=0)=>{if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+dl;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d)}catch(e){}};
+const SFX={tap:()=>tn(700,.06),jump:()=>tn(420,.1,'sine'),got:()=>{tn(880,.08,'triangle',.08);tn(1320,.12,'triangle',.08,.07)},ok:()=>[523,659,784,1047].forEach((f,i)=>tn(f,.16,'square',.06,i*.07)),bad:()=>{tn(220,.2,'sawtooth',.07);tn(150,.3,'sawtooth',.07,.12)},win:()=>[523,659,784,659,784,1047,1319].forEach((f,i)=>tn(f,.2,'square',.06,i*.1))};
+$('#snd').onclick=()=>{mute=!mute;$('#snd').textContent=mute?'🔇':'🔊'};
+/* ---------- ข้อมูลคดี ---------- */
+/* t=[ข้อความ,เป็นสัญญาณ?] m: r=หาธงแดง g=หาหลักฐานดี | s[0]=แหล่งที่ถูก | v 0 เชื่อได้ 1 รอตรวจ 2 ปลอม */
+const CS=[
+{e:'🍋',m:'r',v:2,t:[['น้ำมะนาวอุ่น',0],['ฆ่าเซลล์มะเร็งได้ 100%',1],['หมอไม่อยากให้รู้',1],['แชร์ด่วน',1],['ตอนเช้า',0]],s:['กรมควบคุมโรค / กระทรวงสาธารณสุข','เพื่อนในกลุ่มไลน์ครอบครัว','คอมเมนต์ใต้โพสต์'],tip:'คำว่า “100%” “หมอไม่อยากให้รู้” “แชร์ด่วน” คือธงแดงของข่าวปลอม'},
+{e:'💉',m:'g',v:0,t:[['กรมควบคุมโรคแนะนำ',1],['ผู้สูงอายุและผู้มีโรคเรื้อรัง',0],['ฉีดวัคซีนไข้หวัดใหญ่ทุกปี',0],['มีลิงก์เว็บไซต์ทางการ',1]],s:['เว็บไซต์ทางการของหน่วยงานสาธารณสุข','เพจรีวิวไม่ระบุชื่อ','ข้อความที่ส่งต่อกันมา'],tip:'ข่าวที่น่าเชื่อถือบอกหน่วยงานและมีลิงก์ให้ตรวจสอบต่อได้'},
+{e:'🥦',m:'r',v:1,t:[['ผลวิจัยใหม่!',1],['กินบรอกโคลี',0],['ลดความเสี่ยงโรคบางชนิด',0],['ไม่บอกชื่องานวิจัย',1]],s:['ค้นชื่องานวิจัยในฐานข้อมูลวิชาการ','ถามในเว็บบอร์ด','เชื่อไว้ก่อนเพราะฟังดูดี'],tip:'ถ้ายังหาต้นทางไม่เจอ ให้ตั้งสถานะ “รอตรวจสอบ” ก่อนแชร์'},
+{e:'📱',m:'r',v:2,t:[['ห้ามนอนใกล้มือถือ!',1],['สมองระเบิดภายใน 7 วัน',1],['ส่งต่อให้ครอบครัวด่วน',1],['รังสี',0]],s:['เว็บตรวจข่าวปลอม เช่น ศูนย์ชัวร์ก่อนแชร์','นับจำนวนคนกดไลก์','ดูว่าใครแชร์เยอะที่สุด'],tip:'ภาษาขู่ให้ตกใจแล้วบังคับให้ส่งต่อ คือสูตรยอดฮิตของข่าวปลอม'},
+{e:'💧',m:'g',v:0,t:[['องค์การอนามัยโลกแนะนำ',1],['ล้างมือด้วยน้ำและสบู่',0],['อย่างน้อย 20 วินาที',1],['ช่วยลดการแพร่เชื้อ',0]],s:['เว็บไซต์ขององค์การอนามัยโลก','คลิปที่คนดูเยอะ','โพสต์ที่คนแชร์ไปไกล'],tip:'วิธีที่ชัดเจนและมีหน่วยงานรับรอง น่าเชื่อถือกว่าคำกล่าวลอย ๆ'},
+{e:'🧄',m:'r',v:2,t:[['กระเทียมดิบ 3 กลีบ',0],['หายจากโรคใน 1 วัน',1],['ไม่ต้องไปหาหมอ',1],['ส่งต่อก่อนถูกลบ',1]],s:['กระทรวงสาธารณสุข หรือศูนย์ตรวจข่าวปลอม','โพสต์ที่มีคนแชร์หมื่นครั้ง','คลิปจากเพื่อนบ้าน'],tip:'คำว่า “ไม่ต้องไปหาหมอ” เป็นอันตราย เพราะอาจทำให้รักษาช้า'},
+{e:'😴',m:'g',v:0,t:[['โรงพยาบาลรัฐแนะนำ',1],['ผู้ใหญ่ควรนอน 7–9 ชั่วโมง',0],['อ้างอิงแนวทางสุขภาพการนอน',1],['ปรับตามวัย',0]],s:['เว็บโรงพยาบาลหรือกรมอนามัย','ความเห็นในเว็บบอร์ด','เพจขายอาหารเสริม'],tip:'ข้อมูลที่มีที่มาและยอมรับว่า “ปรับตามวัย” ไม่พูดเกินจริง'},
+{e:'🍵',m:'r',v:1,t:[['ชาเขียวช่วยลดไขมัน',0],['นักวิทยาศาสตร์บอกว่า',1],['ไม่ระบุว่าใคร',1],['กินวันละ 2 แก้ว',0]],s:['ค้นงานวิจัยและแนวทางจากหน่วยงานโภชนาการ','ถามเพื่อนที่ขายชา','ดูรีวิวสินค้า'],tip:'“นักวิทยาศาสตร์บอกว่า” แต่ไม่บอกชื่อ คือการอ้างลอย ๆ ให้ตรวจก่อนเชื่อ'}];
+const QN=[['ถ้าข่าวมีคนแชร์เป็นแสน แปลว่าเป็นข่าวจริง',0,'ยอดแชร์ไม่ได้พิสูจน์ความจริง'],['ก่อนแชร์ข่าวสุขภาพ ควรหาต้นทางจากหน่วยงานที่เชื่อถือได้',1,'ต้นทางที่ตรวจสอบได้คือเกราะป้องกันข่าวปลอม'],['ข่าวที่บอกว่า “หายขาด 100%” น่าเชื่อถือมาก',0,'คำพูดเกินจริงเป็นธงแดง'],['ถ้ายังไม่แน่ใจ ควรรอตรวจสอบก่อนส่งต่อ',1,'ไม่แน่ใจ = ยังไม่แชร์'],['ภาพหน้าจอจากแชตมักตัดต่อได้ง่าย จึงต้องตรวจซ้ำ',1,'ภาพหน้าจอปลอมได้ ต้องหาต้นฉบับ'],['ข่าวที่ขู่ให้กลัวและเร่งให้ส่งต่อ มักเป็นข่าวจริงเสมอ',0,'การขู่เร่งให้แชร์เป็นสูตรข่าวปลอม']];
+const LV=[['🟢','เชื่อได้','มีแหล่งที่มาชัดเจน','#aef3cf'],['🟡','รอตรวจสอบ','ข้อมูลยังไม่ครบ อย่าเพิ่งแชร์','#ffe08a'],['🔴','ข่าวปลอม','ธงแดงเพียบ อย่าส่งต่อ','#ffb3bd']];
+const DIF={easy:{n:'ง่าย',lives:4,hints:3,time:70,cases:5},normal:{n:'ปกติ',lives:3,hints:2,time:50,cases:6},hard:{n:'ยาก',lives:2,hints:1,time:35,cases:7}};
+let dif='normal',G=null;
+/* ---------- ตัวละคร 2D เดิน/กระโดด/เก็บของ ---------- */
+const P={x:40,tx:null,y:0,vy:0,dir:1},K={l:0,r:0},items=[];
+const SW=()=>ST.clientWidth-84;
+function jump(){if(P.y===0){P.vy=11;SFX.jump()}}
+function mood(m,hop){CAT.classList.remove('happy','sad');void CAT.offsetWidth;CAT.classList.add(m);if(hop)jump();setTimeout(()=>CAT.classList.remove(m),1600)}
+function say(t){SAY.textContent=t}
+function spawn(n){const kinds=[['🔍',5],['⭐',15],['💡',0]];for(let i=0;i<n&&items.length<3;i++){const k=rnd(kinds),el=document.createElement('div');el.className='it';el.textContent=k[0];const x=30+Math.random()*(SW()-20),y=Math.random()<.5?0:62;el.style.left=x+'px';el.style.bottom=(26+y)+'px';ST.appendChild(el);items.push({x:x-20,y,el,k})}}
+function pick(it){it.el.remove();items.splice(items.indexOf(it),1);SFX.got();if(!G){say('เก็บ '+it.k[0]+' ได้! ตอนเล่นจริงจะได้คะแนนหรือคำใบ้');return}G.coll++;if(it.k[0]==='💡'){G.hints++;say('ได้ไอเท็มคำใบ้ +1 💡');const hb=$('#hb');if(hb){hb.textContent='💡 ใช้คำใบ้ ('+G.hints+')';hb.disabled=false}}else{G.score+=it.k[1];say('เก็บ '+it.k[0]+' ได้คะแนน +'+it.k[1])}hud()}
+function loop(){let dx=K.r-K.l;if(P.tx!==null){const d=P.tx-P.x;if(Math.abs(d)<4)P.tx=null;else if(!dx)dx=Math.sign(d)}
+ P.x=Math.max(0,Math.min(SW(),P.x+dx*3.3));if(dx)P.dir=dx;
+ if(P.y>0||P.vy){P.vy-=.7;P.y+=P.vy;if(P.y<=0){P.y=0;P.vy=0}}
+ CAT.style.transform='translate('+P.x+'px,'+(-P.y)+'px)';CAT.firstElementChild.style.transform='scaleX('+P.dir+')';
+ CAT.classList.toggle('walk',!!dx&&P.y===0);
+ for(const it of items.slice())if(Math.abs(it.x-P.x)<34&&Math.abs(it.y-P.y)<42)pick(it);
+ requestAnimationFrame(loop)}
+ST.addEventListener('pointerdown',e=>{const r=ST.getBoundingClientRect();P.tx=e.clientX-r.left-42});
+CAT.addEventListener('pointerdown',e=>{e.stopPropagation();mood('happy',true);if(G&&G.run)say('ใช้ปุ่ม 💡 คำใบ้ ในแฟ้มคดีได้นะ');else say(rnd(['ก่อนแชร์ ให้หาต้นทางข่าวก่อนเสมอ','ข่าวที่ขู่ให้กลัวแล้วเร่งให้แชร์ มักเป็นข่าวปลอม','ไม่แน่ใจ = รอตรวจสอบ อย่าเพิ่งส่งต่อ']))});
+document.querySelectorAll('.pad button').forEach(b=>{const k=b.dataset.k;if(k==='j'){b.onpointerdown=jump;return}b.onpointerdown=e=>{e.stopPropagation();K[k]=1;P.tx=null};['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>K[k]=0))});
+addEventListener('keydown',e=>{const c=e.code;if(c==='ArrowLeft'||c==='KeyA'){K.l=1;P.tx=null}else if(c==='ArrowRight'||c==='KeyD'){K.r=1;P.tx=null}else if(c==='ArrowUp'||c==='KeyW'||c==='Space'){jump();if(c==='Space')e.preventDefault()}});
+addEventListener('keyup',e=>{const c=e.code;if(c==='ArrowLeft'||c==='KeyA')K.l=0;if(c==='ArrowRight'||c==='KeyD')K.r=0});
+(function(){const sky=ST;for(let i=0;i<9;i++){const b=document.createElement('div');b.className='bd';b.style.left=(i*12-2)+'%';b.style.width=(9+(i*7)%6)+'%';b.style.height=(34+(i*37)%48)+'px';sky.insertBefore(b,$('#say'))}})();
+/* ---------- ระบบเกม ---------- */
+const mult=()=>1+Math.min(3,Math.floor(G.combo/3));
+function good(p){G.combo++;G.maxc=Math.max(G.maxc,G.combo);G.score+=p*mult();hud()}
+function bad(p){G.combo=0;G.wrong++;G.cm++;G.score=Math.max(0,G.score-p);hud()}
+function hud(){if(!G){H.hidden=true;return}H.hidden=false;const r=Math.max(0,G.tleft/G.d.time);H.innerHTML='<span class="p">'+'❤️'.repeat(Math.max(0,G.lives))+'🖤'.repeat(Math.max(0,G.d.lives-G.lives))+'</span><span class="p">⭐ '+G.score+'</span><span class="p">💡 '+G.hints+'</span>'+(G.combo>=3?'<span class="p cb">🔥 คอมโบ x'+mult()+'</span>':'')+'<span class="p">คดี '+Math.min(G.i+1,G.order.length)+'/'+G.order.length+'</span><div class="tbar"><i id="tb" style="width:'+(r*100)+'%;background:'+(r<.3?'#ff5d73':'#7ae7c7')+'"></i></div>'}
+setInterval(()=>{if(!G||!G.run)return;G.tleft--;const t=$('#tb');if(t){const r=Math.max(0,G.tleft/G.d.time);t.style.width=r*100+'%';t.style.background=r<.3?'#ff5d73':'#7ae7c7'}if(G.tleft<=0)timeout()},1000);
+function confetti(){const em=['🎉','⭐','✨','🔎'];for(let i=0;i<14;i++){const s=document.createElement('span');s.className='cf';s.textContent=em[i%4];s.style.left='50%';s.style.top='40%';s.style.setProperty('--x',(Math.random()*300-150)+'px');s.style.setProperty('--y',(Math.random()*-240-30)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}}
+function menu(){G=null;hud();ST.classList.add('hero');say('สวัสดี! ฉันสารวัตรเหมียว ลองเดิน กระโดด และเก็บไอเท็มดูก่อนได้เลย 🔎');if(!items.length)spawn(2);
+ M.innerHTML='<div class="hero-t"><div class="ico"><span>🩺</span><span>💊</span><span>🔎</span><span>🧪</span></div><h1 class="ttl" id="ttl">นักสืบพิชิตข่าว<br>สุขภาพปลอม</h1><div class="sub">Fact Spy: The Fake Health News Mission<br>ตามหาข่าวปลอมที่แอบซ่อน แล้วเลือกให้เป็นนักสืบตัวจริง</div><div class="btns"><button class="b1" id="go">เริ่มเล่น</button><button class="b2" id="kn">ห้องความรู้</button></div><div class="seg2" id="seg">'+Object.entries(DIF).map(([k,d])=>'<button data-d="'+k+'" class="'+(k===dif?'on':'')+'">'+d.n+'</button>').join('')+'</div></div>';
+ document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{dif=b.dataset.d;SFX.tap();document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b))});
+ $('#go').onclick=()=>{SFX.ok();begin()};$('#kn').onclick=know;$('#ttl').onclick=()=>{confetti();SFX.got();mood('happy',true);say('จั๊กจี้นะ! พร้อมสืบคดีแล้วใช่ไหม? 🔎')};setTimeout(()=>{if(!G)mood('happy',true)},450)}
+function know(){SFX.tap();M.innerHTML='<div class="card"><span class="tab">ห้องความรู้</span><h2>วิธีจับพิรุธข่าวสุขภาพ</h2><div class="how"><div><i>🚩</i>พูดเกินจริง เช่น “หายขาด 100%”</div><div><i>😱</i>ขู่ให้กลัวและเร่งให้แชร์</div><div><i>🔎</i>ไม่บอกที่มา หรืออ้างลอย ๆ ว่า “นักวิทยาศาสตร์บอกว่า”</div><div><i>🏥</i>ตรวจกับหน่วยงานสาธารณสุขหรือเว็บตรวจข่าวปลอม</div></div><h2>วิธีเล่น</h2><div class="how"><div><i>⚖️</i>แต่ละคดี: หาสัญญาณ → เลือกแหล่งตรวจ → ตัดสิน 🟢🟡🔴</div><div><i>🐾</i>เดิน/กระโดดด้วยปุ่มหรือลูกศร เก็บ 🔍 ⭐ 💡</div><div><i>❤️</i>ตัดสินผิดหรือหมดเวลาจะเสียหัวใจ</div></div><button class="cta alt" id="bk">กลับหน้าเริ่มต้น</button></div>';$('#bk').onclick=menu}
+function menuOld(){G=null;hud();say('สวัสดี! ฉันสารวัตรเหมียว ลองเดิน กระโดด และเก็บไอเท็มดูก่อนได้เลย 🔎');if(!items.length)spawn(2);
+ M.innerHTML='<div class="card"><span class="tab">แฟ้มคดีใหม่</span><h1>สืบคดีข่าวสุขภาพปลอม</h1><div class="mut">ช่วยสารวัตรเหมียวแยกข่าวสุขภาพที่ส่งต่อกันในแชตว่าจริงหรือปลอม</div><h2>วิธีเล่น</h2><div class="how"><div><i>🚩</i>แตะข้อความที่เป็นธงแดง หรือหลักฐานที่น่าเชื่อถือ</div><div><i>🔎</i>เลือกแหล่งที่ใช้ตรวจสอบได้จริง</div><div><i>⚖️</i>ตัดสินว่า 🟢 เชื่อได้ 🟡 รอตรวจสอบ หรือ 🔴 ข่าวปลอม</div><div><i>🐾</i>เดิน/กระโดดด้วยปุ่มหรือลูกศร เก็บ 🔍 ⭐ 💡 ที่ลอยอยู่</div><div><i>⏱️</i>ตอบถูกต่อเนื่องได้คอมโบ ช้าเกินไปหรือผิดจะเสียหัวใจ</div></div><h2>ระดับความยาก</h2><div class="seg" id="seg">'+Object.entries(DIF).map(([k,d])=>'<button data-d="'+k+'" class="'+(k===dif?'on':'')+'">'+d.n+'<small>'+d.cases+' คดี · ❤️'+d.lives+' · '+d.time+' วิ</small></button>').join('')+'</div><button class="cta" id="go">เริ่มสืบคดี ▶</button></div>';
+ document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{dif=b.dataset.d;SFX.tap();document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b))});
+ $('#go').onclick=()=>{SFX.ok();begin()}}
+function begin(){ST.classList.remove('hero');const d=DIF[dif];G={d,lives:d.lives,hints:d.hints,score:0,combo:0,maxc:0,wrong:0,cm:0,coll:0,tleft:d.time,run:false,i:0,order:shuf(CS).slice(0,d.cases),res:[],found:new Set,tries:0};startCase()}
+function startCase(){G.found=new Set;G.cm=0;G.tries=0;G.tleft=G.d.time;G.run=true;spawn(2);hud();step1()}
+const cur=()=>G.order[G.i];
+const hbtn=()=>'<button class="hint" id="hb">💡 ใช้คำใบ้ ('+G.hints+')</button>';
+function bindHint(fn){$('#hb').disabled=G.hints<=0;$('#hb').onclick=()=>{if(G.hints<=0)return;G.hints--;hud();$('#hb').textContent='💡 ใช้คำใบ้ ('+G.hints+')';$('#hb').disabled=G.hints<=0;SFX.tap();fn()}}
+function step1(){const c=cur(),need=c.t.filter(x=>x[1]).length,r=c.m==='r';
+ say('คดีที่ '+(G.i+1)+': หา'+(r?'ธงแดง ':'หลักฐานที่น่าเชื่อถือ ')+need+' จุดให้เจอ!');
+ M.innerHTML='<div class="card"><span class="tab">แฟ้มคดี #'+(G.i+1)+' · ส่องข้อความ</span><div class="hd" style="font-size:19px">'+c.e+' ข่าวที่ส่งต่อกันมา</div><div class="mut">แตะ<b>'+(r?'ข้อความน่าสงสัย':'ข้อความน่าเชื่อถือ')+'</b>ให้ครบ <b id="fc">0/'+need+'</b></div><div class="news">'+c.t.map((x,k)=>'<button class="chip" data-k="'+k+'">'+x[0]+'</button>').join(' ')+'</div>'+hbtn()+'</div>';
+ bindHint(()=>{const k=c.t.findIndex((x,k)=>x[1]&&!G.found.has(k));if(k>=0){document.querySelector('.chip[data-k="'+k+'"]').classList.add('pulse');say(r?'คำใบ้: มองหาคำที่พูดเกินจริง ขู่ หรือเร่งให้แชร์':'คำใบ้: มองหาชื่อหน่วยงานและลิงก์ที่ตรวจสอบได้')}});
+ M.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,x=c.t[k];if(G.found.has(k)||b.classList.contains('no')||!G.run)return;
+  if(x[1]){G.found.add(k);b.classList.add('hit');if(!r)b.classList.add('g');b.classList.remove('pulse');good(10);SFX.ok();mood('happy',true);$('#fc').textContent=G.found.size+'/'+need;say('เจอแล้ว! “'+x[0]+'” คือสัญญาณสำคัญ');
+   if(G.found.size===need){confetti();G.run=false;setTimeout(()=>{G.run=true;step2()},1000)}}
+  else{b.classList.add('no');bad(5);SFX.bad();mood('sad');say('“'+x[0]+'” ยังไม่ใช่สัญญาณ ลองใหม่')}})}
+function step2(){const c=cur();G.tries=0;say('จะตรวจสอบข่าวนี้ที่ไหนดี? เลือกแหล่งที่เชื่อถือได้ที่สุด');
+ const o=shuf(c.s.map((x,k)=>[x,k]));
+ M.innerHTML='<div class="card"><span class="tab">แฟ้มคดี #'+(G.i+1)+' · ตรวจแหล่งที่มา</span><div class="hd" style="font-size:19px">'+c.e+' ตรวจสอบที่ไหนดี?</div><div class="mut">เลือกแหล่งที่พิสูจน์ได้จริง</div><div class="opts">'+o.map(x=>'<button class="opt" data-k="'+x[1]+'">'+x[0]+'</button>').join('')+'</div>'+hbtn()+'</div>';
+ bindHint(()=>{const w=[...M.querySelectorAll('.opt')].find(b=>+b.dataset.k!==0&&!b.classList.contains('no'));if(w){w.classList.add('no');say('ตัดตัวเลือกที่ผิดออกให้ 1 ข้อ')}});
+ M.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.classList.contains('no')||!G.run)return;
+  if(+b.dataset.k===0){good(G.tries?15:30);SFX.ok();confetti();mood('happy',true);b.classList.add('hit');say('ถูกต้อง! ต้องเช็กกับต้นทางที่เชื่อถือได้');G.run=false;setTimeout(()=>{G.run=true;step3()},1100)}
+  else{G.tries++;b.classList.add('no');bad(5);SFX.bad();mood('sad');say('แหล่งนี้ยังพิสูจน์ไม่ได้ ลองเลือกใหม่!')}})}
+function step3(){const c=cur();say('ตัดสินคดี! ข่าวนี้ควรได้สถานะไหน?');
+ M.innerHTML='<div class="card"><span class="tab">แฟ้มคดี #'+(G.i+1)+' · ตัดสิน</span><div class="hd" style="font-size:19px">'+c.e+' ตัดสินข่าวนี้</div><div class="mut">จากธงแดงและแหล่งที่มา คุณคิดว่า…</div><div class="vd">'+LV.map((x,k)=>'<button data-k="'+k+'" style="background:'+x[3]+'">'+x[0]+' '+x[1]+'<small>'+x[2]+'</small></button>').join('')+'</div></div>';
+ M.querySelectorAll('.vd button').forEach(b=>b.onclick=()=>{if(!G.run)return;G.run=false;const ok=+b.dataset.k===c.v;
+  if(ok){good(30);G.score+=Math.max(0,G.tleft);SFX.ok();confetti();mood('happy',true)}else{bad(0);G.lives--;SFX.bad();mood('sad')}
+  result(ok,ok?'✅ ตัดสินถูกต้อง!':'❌ คำตอบที่ถูกคือ '+LV[c.v][0]+' '+LV[c.v][1])})}
+function result(ok,title,to){const c=cur(),stars=to?0:G.cm===0?3:G.cm<=1?2:1;G.res.push({e:c.e,lv:c.v,ok,stars,left:G.tleft});hud();
+ say(ok?'สมกับเป็นนักสืบ!':to?'หมดเวลา! ไม่เป็นไร จำเกณฑ์ไว้นะ':'ไม่เป็นไร จำเกณฑ์ไว้นะ');
+ const last=G.lives<=0||G.i>=G.order.length-1;
+ M.innerHTML='<div class="card"><span class="tab">สรุปคดี #'+(G.i+1)+'</span><div class="stars">'+'⭐'.repeat(stars)+'☆'.repeat(3-stars)+'</div><div class="res '+(ok?'ok':'no')+'">'+title+'</div><div class="tip">💡 '+c.tip+'</div><button class="cta" id="nx">'+(last?'ดูผลสรุป 🏆':'คดีต่อไป ▶')+'</button></div>';
+ $('#nx').onclick=()=>{SFX.tap();G.i++;if(G.lives<=0||G.i>=G.order.length)end();else if(G.i%2===0)quick();else startCase()}}
+function timeout(){G.run=false;G.lives--;G.combo=0;G.cm++;SFX.bad();mood('sad');result(false,'⏰ หมดเวลา! คำตอบคือ '+LV[cur().v][0]+' '+LV[cur().v][1],true)}
+function quick(){const q=rnd(QN);G.run=false;say('ข่าวด่วน! จริงหรือปลอม? ตอบถูกได้โบนัส');
+ M.innerHTML='<div class="card"><span class="tab">⚡ ข่าวด่วน</span><div class="news" style="font-size:18px;line-height:1.6">'+q[0]+'</div><div class="qn"><button style="background:#aef3cf" data-a="1">จริง</button><button style="background:#ffb3bd" data-a="0">ปลอม</button></div></div>';
+ M.querySelectorAll('.qn button').forEach(b=>b.onclick=()=>{const ok=+b.dataset.a===q[1];if(ok){good(20);SFX.ok();mood('happy',true)}else{G.combo=0;SFX.bad();mood('sad');hud()}
+  M.innerHTML='<div class="card"><span class="tab">⚡ ข่าวด่วน</span><div class="res '+(ok?'ok':'no')+'">'+(ok?'✅ ถูกต้อง +20':'❌ ยังไม่ถูก')+'</div><div class="tip">💡 '+q[2]+'</div><button class="cta" id="nx">คดีต่อไป ▶</button></div>';$('#nx').onclick=()=>{SFX.tap();startCase()}})}
+function end(){G.run=false;const done=G.lives>0,mx=G.order.length*95,p=G.score/mx,rk=!done?'🐾 คดียังไม่ปิด':p>=.8?'🕵️ สารวัตรใหญ่':p>=.5?'🔎 นักสืบมือโปร':'🐾 นักสืบฝึกหัด';
+ let hs=0;try{hs=+localStorage.getItem('factspy_hs')||0;if(G.score>hs){hs=G.score;localStorage.setItem('factspy_hs',hs)}}catch(e){hs=Math.max(hs,G.score)}
+ const B=[['🏅 ไร้ที่ติ',G.wrong===0&&done],['🔥 คอมโบ x5',G.maxc>=5],['⚡ เร็วมือ',done&&G.res.length&&G.res.reduce((a,r)=>a+r.left,0)/G.res.length>G.d.time*.5],['🧲 นักสะสม',G.coll>=3],['❤️ รอดครบ',done&&G.lives===G.d.lives]];
+ done?(SFX.win(),confetti()):SFX.bad();hud();say(done?'ปิดคดีครบแล้ว เก่งมาก!':'หัวใจหมดแล้ว ลองใหม่อีกครั้งนะ');
+ M.innerHTML='<div class="card"><span class="tab">ผลสรุปคดี</span><div class="rank">'+rk+'</div><div class="hd" style="font-size:19px">คะแนน '+G.score+' · สูงสุด '+hs+(G.score>=hs&&G.score>0?' 🎉':'')+'</div><div class="bdg">'+B.map(b=>'<b class="'+(b[1]?'':'off')+'">'+b[0]+'</b>').join('')+'</div>'+G.res.map(r=>'<div class="row"><b>'+r.e+'</b><span>'+LV[r.lv][1]+'</span><b>'+'⭐'.repeat(r.stars)+' '+(r.ok?'✅':'❌')+'</b></div>').join('')+'<div class="tip" style="margin-top:10px">ธงแดง: พูดเกินจริง ขู่ให้กลัว เร่งให้แชร์ ไม่บอกที่มา · ตรวจต้นทางก่อนแชร์ · ไม่แน่ใจ = รอตรวจสอบ</div><button class="cta" id="again">เล่นอีกครั้ง</button><button class="cta alt" id="mn">กลับหน้าเริ่มต้น</button></div>';
+ $('#again').onclick=()=>{SFX.ok();begin()};$('#mn').onclick=()=>{SFX.tap();menu()}}
+(function(){const L=document.createElement('div');L.id='fl';['💊','🩺','🧪','🥦','🍋','💧','🔎','⭐'].forEach((e,i)=>{const s=document.createElement('span');s.textContent=e;s.style.left=(6+i*12)+'%';s.style.animationDuration=(12+i%4*3)+'s';s.style.animationDelay=(-i*2)+'s';s.style.fontSize=(20+i%3*8)+'px';L.appendChild(s)});document.body.prepend(L)})();loop();menu();
+</script>
+</body>
+</html>
